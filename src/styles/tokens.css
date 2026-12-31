@@ -1,0 +1,77 @@
+/* Règle générale : le vert plein ne sert qu'à deux choses, l'action principale et ce qui est
+   sélectionné. Le laiton ne signale que les places réservées. */
+/* ------------------------------------------------------------------ Jetons */
+:root {
+  color-scheme: light dark;
+
+  /* Fonds */
+  --bg: light-dark(#f0f3f6, #13171b);
+  --surface: light-dark(#ffffff, #1b2026);
+  --raised: light-dark(#ffffff, #252b32);
+  --hover: light-dark(#edf0f3, #2a3139);
+  --pressed: light-dark(#e0e5ea, #343c45);
+
+  /* Textes */
+  --text: light-dark(#18202b, #e9edf1);
+  --text-2: light-dark(#535e6c, #a7b1bd);
+  --text-off: light-dark(#8b95a1, #6f7a86);   /* désactivé seulement */
+
+  /* Traits : --line sépare, --line-control délimite un champ (3:1) */
+  --line: light-dark(#dde2e8, #2e363f);
+  --line-control: light-dark(#828c99, #74808d);
+
+  /* Accent : vert bouteille */
+  --accent: light-dark(#1c5a48, #2a7a62);
+  --accent-hover: light-dark(#164a3b, #246b56);
+  --on-accent: #ffffff;
+  --accent-text: light-dark(#1c5a48, #84d3b7);
+  --accent-wash: light-dark(#e2eee9, #20342e);
+
+  /* Sens. Toujours doublé d'un signe, d'un mot ou d'une forme. */
+  --good: light-dark(#1b6b52, #7bd0b1);
+  --bad: light-dark(#a93324, #ff9f90);
+  --bad-wash: light-dark(#fbebe8, #3a2320);
+  --brass: light-dark(#7d5c05, #e2b84a);      /* verrou posé par la personne, rien d'autre */
+  --focus: light-dark(#1f5fc6, #8dbaff);
+
+  /* Table dessinée */
+  --cloth: light-dark(#d5e4dd, #213a32);
+  --cloth-edge: light-dark(#1c5a48, #4d9a81);
+  --cloth-text: light-dark(#1f4f41, #b5dccd);
+
+  /* Texte : cinq tailles, trois graisses */
+  --font: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --t-small: 0.8125rem;   /* 13 : précisions, aides */
+  --t-body: 0.875rem;     /* 14 : tout le reste */
+  --t-lead: 1rem;         /* 16 : titre de section, saisie sur mobile */
+  --t-title: 1.25rem;     /* 20 : titre d'inspecteur ou de dialogue */
+  --t-display: 1.75rem;   /* 28 : écran vide uniquement */
+  --w-regular: 400;
+  --w-medium: 550;
+  --w-strong: 650;
+
+  /* Espaces */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+
+  /* Rayons : petit objet, commande, surface flottante */
+  --r-small: 4px; --r-control: 6px; --r-float: 10px;
+
+  /* Relief : réservé à ce qui flotte. Le reste se sépare par un trait. */
+  --e-float: 0 1px 2px light-dark(#18202b1f, #0008), 0 8px 24px light-dark(#18202b24, #000a);
+  --e-dialog: 0 2px 4px light-dark(#18202b1f, #0008), 0 24px 64px light-dark(#18202b3d, #000c);
+
+  --fast: 120ms; --slow: 180ms; --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  --control: 36px;        /* hauteur d'une commande */
+  --row: 48px;
+
+  font-family: var(--font);
+  font-size: 100%;
+  color: var(--text);
+  background: var(--bg);
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+/* Au doigt, tout grandit ensemble. */
+@media (pointer: coarse), (max-width: 719px) { :root { --control: 44px; --row: 56px; } }
+@media (prefers-reduced-motion: reduce) { :root { --fast: 0ms; --slow: 0ms; } }

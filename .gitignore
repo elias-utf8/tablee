@@ -1,0 +1,6 @@
+node_modules/
+dist/
+
+# Données personnelles : listes de noms et sauvegardes exportées
+/liste
+/tablee*.json

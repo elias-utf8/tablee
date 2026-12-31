@@ -1,0 +1,20 @@
+/* Liste et saisie des invités. Fichier de l'écran « guests » : jetons et composants du kit d'abord. */
+.guests { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.guests-add { flex: none; display: grid; gap: var(--s2); padding: var(--s3) var(--s4) var(--s2); }
+
+/* Partagé avec les relations : recherche, zone qui défile, phrase d'une liste vide. */
+.list-search { flex: none; display: grid; gap: var(--s2); padding: 0 var(--s4) var(--s2); }
+.list-scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 0 var(--s1) var(--s3); }
+.list-note { padding: var(--s2) var(--s3); color: var(--text-2); text-wrap: pretty; }
+.list-more { padding: var(--s2) var(--s3); }
+
+/* Retirer : seulement sur la ligne survolée, choisie ou atteinte au clavier. */
+.guests .row-box { position: relative; }
+.guests .row-end { position: absolute; right: var(--s1); opacity: 0; pointer-events: none; }
+.guests .row-box:is(:hover, [data-selected], :focus-within) .row-end { opacity: 1; pointer-events: auto; }
+.guests .row-box:is(:hover, [data-selected], :focus-within) .row { padding-right: calc(var(--control) + var(--s2)); }
+/* Au doigt, on retire depuis la fiche : pas de bouton qui apparaît sous le pouce. */
+@media (hover: none), (max-width: 719px) {
+  .guests .row-end { display: none; }
+  .guests .row-box .row { padding-right: var(--s3) !important; }
+}

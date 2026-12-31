@@ -1,0 +1,48 @@
+/* Contenu de l'inspecteur. Fichier de l'écran « inspector » : jetons et composants du kit d'abord. */
+.keep { padding: 0 var(--s4) var(--s4); }
+.panel-head + .panel-section, .keep + .panel-section { border-top: 1px solid var(--line); }
+
+/* Voisins : nom, entente en mots, puis une phrase. */
+.neighbours, .inspector-list { display: grid; gap: 2px; margin-inline: calc(-1 * var(--s3)); }
+.neighbours-more { margin: var(--s1) 0 calc(-1 * var(--s2)); font-size: var(--t-small); font-weight: var(--w-medium); color: var(--text-2); }
+.neighbours { margin-block: calc(-1 * var(--s1)); }
+.neighbour { grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s3); align-items: baseline; }
+.neighbour-name { font-weight: var(--w-medium); overflow-wrap: anywhere; }
+.neighbour-why { grid-column: 1 / -1; font-size: var(--t-small); color: var(--text-2); text-wrap: pretty; }
+
+/* Section repliée */
+.fold { border-top: 1px solid var(--line); }
+.fold summary { display: flex; align-items: center; gap: var(--s3); min-height: 48px; padding: 0 var(--s4); cursor: pointer; list-style: none; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary:hover { background: var(--hover); }
+.fold summary:focus-visible { outline-offset: -2px; }
+.fold-title { flex: none; font-weight: var(--w-strong); }
+.fold-summary { flex: 1; min-width: 0; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--t-small); color: var(--text-2); }
+.fold summary > .icon { margin-left: auto; color: var(--text-2); transition: rotate var(--fast) var(--ease); }
+.fold-summary + .icon { margin-left: 0 !important; }
+.fold[open] summary > .icon { rotate: 90deg; }
+.fold-body { display: grid; gap: var(--s3); padding: var(--s1) var(--s4) var(--s4); }
+.fold + .panel-section { border-top: 1px solid var(--line); }
+.checks { display: grid; }
+
+/* Règle : trois libellés de longueurs inégales sur une seule ligne. */
+.rule .segmented.fill button { flex: 1 1 auto; }
+
+.steppers { display: grid; gap: var(--s2); }
+.labelled { display: grid; gap: 6px; }
+.seat-end { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.seat-end > .btn-quiet:first-child { margin-left: -10px; }  /* le texte s'aligne sur les champs */
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tags .tag { max-width: 100%; min-height: 28px; padding-inline: var(--s2); }
+.tag-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Choix d'une personne : champ de recherche et liste posée dessous. */
+.picker { position: relative; }
+.picker .input { padding-left: 32px; }
+.picker > .icon { position: absolute; left: 10px; top: calc((var(--control) - 16px) / 2); color: var(--text-2); pointer-events: none; }
+.picker-list { position: absolute; z-index: 5; inset: calc(100% + 4px) 0 auto; max-height: 264px; overflow: auto; overscroll-behavior: contain; padding: var(--s1); border: 1px solid var(--line); border-radius: var(--r-float); background: var(--raised); box-shadow: var(--e-float); }
+.picker-list li { display: grid; align-content: center; min-height: var(--control); padding: var(--s1) 10px; border-radius: var(--r-control); cursor: pointer; }
+.picker-list li > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.picker-list small { font-size: var(--t-small); color: var(--text-2); }
+.picker-list li[aria-selected='true'] { background: var(--hover); }
+.picker-list .picker-note { color: var(--text-2); font-size: var(--t-small); cursor: default; }

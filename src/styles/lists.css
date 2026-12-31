@@ -1,0 +1,23 @@
+/* ------------------------------------------------------------ Ligne de liste */
+.row {
+  display: grid; align-content: center; width: 100%; min-height: var(--row); padding: 5px var(--s3); position: relative;
+  border: 0; border-radius: var(--r-control); background: none; text-align: left; transition: background-color var(--fast) var(--ease);
+}
+.row:hover { background: var(--hover); }
+.row:focus-visible { outline-offset: -2px; }
+.row[aria-current='true'] { background: var(--accent-wash); }
+.row-title { display: flex; align-items: center; gap: 6px; font-weight: var(--w-medium); min-width: 0; }
+.row-meta { font-size: var(--t-small); color: var(--text-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row[aria-current='true'] .row-meta { color: light-dark(#465a53, #b1c4bc); }
+
+/* Étiquette : une information, jamais une commande. Une par ligne au plus. */
+.tag { display: inline-flex; align-items: center; gap: var(--s1); padding: 0 6px; border-radius: var(--r-small); background: light-dark(#e6eaee, #303840); color: light-dark(#4a5563, #b6c0cb); font-size: var(--t-small); line-height: 20px; font-weight: var(--w-regular); }
+.row-title > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row-title .icon { width: 14px; height: 14px; }
+.row-box { display: flex; align-items: center; gap: var(--s1); border-radius: var(--r-control); }
+.row-box .row { flex: 1; min-width: 0; }
+.row-end { display: flex; flex: none; }
+.tag-remove { display: grid; place-items: center; width: 24px; height: 24px; margin-right: -6px; padding: 0; border: 0; border-radius: var(--r-small); background: none; color: inherit; }
+.tag-remove:hover { background: light-dark(#18202b1a, #ffffff1f); }
+.tag-remove .icon { width: 12px; height: 12px; }
+@media (pointer: coarse) { .tag:has(.tag-remove) { min-height: 32px; } .tag-remove { position: relative; } .tag-remove::after { content: ''; position: absolute; inset: -10px; } }

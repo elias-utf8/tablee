@@ -1,0 +1,9 @@
+/* Relations. Fichier de l'écran « relations » : jetons et composants du kit d'abord. */
+.relations { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.relations-add { flex: none; display: grid; gap: var(--s1); padding: var(--s3) var(--s4) var(--s2); }
+.relations-first { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); overflow-wrap: anywhere; }
+.relations-first > span { min-width: 0; }
+.relations-first .btn { margin-right: calc(-1 * var(--s2)); }
+.relations-derived { flex: none; padding: var(--s1) var(--s4); border-top: 1px solid var(--line); }
+/* Le nom se raccourcit, l'étiquette jamais. */
+.row-title > .tag { flex: none; overflow: visible; }

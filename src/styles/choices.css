@@ -1,0 +1,25 @@
+/* ------------------------------------------------ Choix exclusif (segments) */
+.segmented { display: inline-flex; gap: 2px; padding: 2px; border-radius: 8px; background: light-dark(#dfe4ea, #262d34); }
+.segmented button {
+  min-height: calc(var(--control) - 4px); padding: 0 12px; border: 0; border-radius: var(--r-control);
+  background: none; color: var(--text-2); font-weight: var(--w-medium); white-space: nowrap; transition: background-color var(--fast) var(--ease);
+}
+.segmented button:hover { color: var(--text); }
+.segmented button[aria-checked='true'] { background: light-dark(#fff, #414b56); color: var(--text); box-shadow: 0 1px 2px light-dark(#18202b2e, #0006); }
+.segmented button:disabled { color: var(--text-off); cursor: default; }
+.segmented.fill { display: flex; }
+.segmented.fill button { flex: 1; padding-inline: 4px; }
+
+/* Onglets : naviguer, pas choisir une valeur */
+.tabs { display: flex; gap: var(--s4); border-bottom: 1px solid var(--line); padding-inline: var(--s4); }
+.tabs button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--text-2); font-weight: var(--w-medium); position: relative; }
+.tabs button:hover { color: var(--text); }
+.tabs button[aria-selected='true'] { color: var(--text); }
+.tabs button[aria-selected='true']::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--accent-text); }
+.tabs .count:empty { display: none; }
+.tabs .count { font-weight: var(--w-regular); color: var(--text-2); margin-left: var(--s1); }
+
+/* Chiffres : discrets, à côté du mot ou du nom qu'ils précisent. */
+.score { font-weight: var(--w-regular); color: var(--text-2); font-variant-numeric: tabular-nums; }
+.segmented small { font-size: var(--t-small); font-weight: var(--w-regular); color: var(--text-2); font-variant-numeric: tabular-nums; }
+@media (max-width: 719px) { .dock .segmented small { display: block; line-height: 1.1; } }

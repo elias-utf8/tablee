@@ -1,0 +1,19 @@
+/* -------------------------------------------------------------------- Menu */
+.menu {
+  position: fixed; z-index: 30; inset: auto; max-height: calc(100dvh - 16px); overflow: auto; margin: 0; min-width: 232px; max-width: min(320px, calc(100vw - 16px)); padding: var(--s1);
+  border: 1px solid var(--line); border-radius: var(--r-float); background: var(--raised); color: var(--text); box-shadow: var(--e-float);
+}
+.menu-item {
+  display: flex; align-items: center; gap: var(--s2); width: 100%; min-height: var(--control); padding: 6px 10px 6px 34px; position: relative;
+  border: 0; border-radius: var(--r-control); background: none; text-align: left;
+}
+.menu-item > span { overflow-wrap: anywhere; }
+.menu-item > .icon:first-child { position: absolute; left: 10px; }
+.menu-item:hover, .menu-item:focus-visible { background: var(--hover); }
+.menu-item:focus-visible { outline-offset: -2px; }
+.menu-item:active { background: var(--pressed); }
+.menu-item.danger { color: var(--bad); }
+.menu-item small { display: block; font-size: var(--t-small); color: var(--text-2); text-wrap: pretty; }
+.menu-item[aria-disabled='true'] { background: none; color: var(--text-off); cursor: default; }
+.menu hr { border: 0; border-top: 1px solid var(--line); margin: var(--s1) 0; }
+.menu-label { padding: 6px 10px 2px; font-size: var(--t-small); color: var(--text-2); }

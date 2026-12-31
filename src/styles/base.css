@@ -1,0 +1,22 @@
+/* -------------------------------------------------------------------- Base */
+*, ::before, ::after { box-sizing: border-box; }
+body { margin: 0; font-size: var(--t-body); line-height: 1.43; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2, h3 { font-weight: var(--w-strong); text-wrap: balance; }
+h1 { font-size: var(--t-lead); line-height: 1.25; }
+h2 { font-size: var(--t-title); line-height: 1.2; letter-spacing: -0.01em; }
+h3 { font-size: var(--t-body); }
+button, input, select, textarea { font: inherit; color: inherit; margin: 0; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.icon-more { stroke-width: 2.5; }
+.tone-brass { color: var(--brass); }
+.tone-bad { color: var(--bad); }
+.tone-muted { color: var(--text-2); }
+.icon-lock.tone-brass { fill: color-mix(in srgb, currentColor 35%, transparent); }
+.muted { color: var(--text-2); }
+.small { font-size: var(--t-small); }
+.num { font-variant-numeric: tabular-nums; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

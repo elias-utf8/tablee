@@ -1,0 +1,9 @@
+/* À l'impression : le plan seul, tel qu'exporté. `PlanView` ajoute `.plan-print` juste avant. */
+.plan-print { display: none; }
+@media print {
+  @page { margin: 10mm; }
+  :root:has(.plan-print) { color-scheme: light !important; background: #fff; }
+  body:has(> .plan-print) > :not(.plan-print) { display: none !important; }
+  .plan-print { display: block; }
+  .plan-print svg { display: block; width: 100%; height: calc(100vh - 2px); }
+}

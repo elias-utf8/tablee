@@ -1,0 +1,13 @@
+/* Blocage, attente, détail du plan. Fichier de l'écran « solve » : jetons et composants du kit d'abord. */
+.block-card { width: min(480px, 100%); max-height: 44dvh; overflow: auto; padding: var(--s4); display: grid; gap: var(--s2); }
+.block-card h2 { font-size: var(--t-lead); outline: none; }
+.block-actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s1); }
+.rules li { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: var(--control); border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.rules li .btn { margin-right: -10px; }
+.rules summary { min-height: var(--control); padding: 8px 0; border-top: 1px solid var(--line); cursor: pointer; font-weight: var(--w-medium); }
+
+.detail-list { margin: 0 calc(-1 * var(--s3)); }
+.detail-row { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s2); }
+.detail-row > .small { grid-column: 1 / -1; }
+.detail-names { font-weight: var(--w-medium); overflow-wrap: anywhere; }
+.detail-actions { display: flex; flex-wrap: wrap; gap: var(--s2); }

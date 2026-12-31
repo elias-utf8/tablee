@@ -1,0 +1,43 @@
+/* ------------------------------------------------------------------ Champs */
+.field { display: grid; gap: 6px; min-width: 0; }
+.field-body { display: grid; gap: var(--s1); min-width: 0; }
+.field .error:empty { display: none; }
+.field.inline { grid-template-columns: 7rem minmax(0, 1fr); gap: var(--s3); align-items: start; }
+.field.inline > .label { font-weight: var(--w-regular); color: var(--text-2); padding-top: calc((var(--control) - 1.43em) / 2); }
+.label, .legend { font-weight: var(--w-medium); }
+.help { font-size: var(--t-small); color: var(--text-2); }
+.field .error { font-size: var(--t-small); color: var(--bad); }
+.input, .select select {
+  width: 100%; min-height: var(--control); padding: 7px 10px; border: 1px solid var(--line-control); border-radius: var(--r-control); background: var(--surface);
+  transition: border-color var(--fast) var(--ease);
+}
+.input:hover, .select select:hover { border-color: var(--text-2); }
+.input:focus-visible, .select select:focus-visible { outline-offset: -1px; border-color: transparent; }
+.input::placeholder { color: var(--text-2); opacity: 1; }
+.input[aria-invalid='true'] { border-color: var(--bad); box-shadow: inset 0 0 0 1px var(--bad); }
+.input:disabled, .select select:disabled { background: var(--hover); border-color: var(--line); color: var(--text-off); }
+textarea.input { display: block; padding-block: calc((var(--control) - 2px - 1.43em) / 2); resize: none; field-sizing: content; max-height: 12em; }
+@media (max-width: 719px) { .input, .select select { font-size: 1rem; } }  /* évite le zoom automatique d'iOS */
+.select { position: relative; display: block; }
+.select select { appearance: none; padding-right: 32px; text-overflow: ellipsis; }
+.select::after {
+  content: ''; position: absolute; right: 13px; top: 50%; width: 7px; height: 7px; margin-top: -6px; rotate: 45deg; pointer-events: none;
+  border: solid var(--text-2); border-width: 0 1.5px 1.5px 0;
+}
+/* Commande posée dans le champ : il n'y a qu'un objet à voir. */
+.input-end { position: relative; }
+.input-end .input { padding-right: calc(var(--control) + 4px); }
+.input-end > .btn { position: absolute; right: 2px; bottom: 2px; min-height: calc(var(--control) - 4px); width: calc(var(--control) - 4px); }
+
+.check { display: flex; align-items: center; gap: 10px; min-height: var(--control); cursor: pointer; }
+.check input { width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
+.check:has(:disabled) { color: var(--text-off); cursor: default; }
+.stepper { display: flex; align-items: center; gap: var(--s1); }
+.stepper > :first-child { flex: 1; }
+.stepper output { min-width: 2.25em; text-align: center; font-weight: var(--w-medium); font-variant-numeric: tabular-nums; }
+.check-block .help { margin-left: 28px; }
+.slider { display: grid; grid-template-columns: 1fr auto; gap: 2px var(--s3); }
+.slider output { color: var(--text-2); font-variant-numeric: tabular-nums; }
+.slider input { grid-column: 1 / -1; width: 100%; height: 24px; accent-color: light-dark(#1d5c49, #6fc3a5); }
+.slider:has(:disabled) :is(label, output) { color: var(--text-off); }
+@media (pointer: coarse) { .slider input { height: 44px; } }

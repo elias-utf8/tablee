@@ -1,0 +1,498 @@
+{
+  "version": 1,
+  "guests": [
+    {
+      "id": "g1",
+      "name": "Claire",
+      "age": 62,
+      "interests": [
+        "jardinage",
+        "cuisine"
+      ],
+      "extraversion": 0.75,
+      "sex": "F",
+      "occupation": "enseignement"
+    },
+    {
+      "id": "g2",
+      "name": "Philippe",
+      "age": 65,
+      "interests": [
+        "histoire",
+        "jardinage"
+      ],
+      "extraversion": 0.25,
+      "sex": "H",
+      "occupation": "ingénierie",
+      "needs": [
+        "hearing"
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "Julie",
+      "age": 37,
+      "interests": [
+        "cuisine",
+        "lecture"
+      ],
+      "extraversion": 0.75,
+      "sex": "F",
+      "occupation": "santé"
+    },
+    {
+      "id": "g4",
+      "name": "Thomas",
+      "age": 39,
+      "interests": [
+        "vélo",
+        "musique"
+      ],
+      "extraversion": 0.5,
+      "sex": "H",
+      "occupation": "informatique"
+    },
+    {
+      "id": "g5",
+      "name": "Antoine",
+      "age": 33,
+      "interests": [
+        "musique",
+        "cinéma"
+      ],
+      "extraversion": 0.75,
+      "sex": "H",
+      "occupation": "commerce"
+    },
+    {
+      "id": "g6",
+      "name": "Camille",
+      "age": 31,
+      "interests": [
+        "lecture",
+        "cinéma"
+      ],
+      "extraversion": 0.25,
+      "sex": "F",
+      "occupation": "enseignement"
+    },
+    {
+      "id": "g7",
+      "name": "Léa",
+      "age": 11,
+      "interests": [
+        "jeux",
+        "dessin"
+      ],
+      "extraversion": 0.5,
+      "sex": "F"
+    },
+    {
+      "id": "g8",
+      "name": "Hugo",
+      "age": 8,
+      "interests": [
+        "jeux",
+        "football"
+      ],
+      "extraversion": 0.75,
+      "sex": "H"
+    },
+    {
+      "id": "g9",
+      "name": "Monique",
+      "age": 60,
+      "interests": [
+        "lecture",
+        "jardinage"
+      ],
+      "extraversion": 0.5,
+      "sex": "F",
+      "occupation": "santé"
+    },
+    {
+      "id": "g10",
+      "name": "Gérard",
+      "age": 63,
+      "interests": [
+        "football",
+        "histoire"
+      ],
+      "extraversion": 1,
+      "sex": "H",
+      "occupation": "commerce"
+    },
+    {
+      "id": "g11",
+      "name": "Nicolas",
+      "age": 29,
+      "interests": [
+        "jeux",
+        "informatique"
+      ],
+      "extraversion": 0.25,
+      "sex": "H",
+      "occupation": "informatique"
+    },
+    {
+      "id": "g12",
+      "name": "Sarah",
+      "age": 34,
+      "interests": [
+        "cinéma",
+        "voyages"
+      ],
+      "extraversion": 0.75,
+      "sex": "F",
+      "occupation": "droit"
+    },
+    {
+      "id": "g13",
+      "name": "Karim",
+      "age": 36,
+      "interests": [
+        "cuisine",
+        "football"
+      ],
+      "extraversion": 0.5,
+      "sex": "H",
+      "occupation": "santé"
+    },
+    {
+      "id": "g14",
+      "name": "Laura",
+      "age": 32,
+      "interests": [
+        "musique",
+        "voyages"
+      ],
+      "extraversion": 1,
+      "sex": "F",
+      "occupation": "commerce"
+    },
+    {
+      "id": "g15",
+      "name": "David",
+      "age": 41,
+      "interests": [
+        "vélo",
+        "histoire"
+      ],
+      "extraversion": 0.25,
+      "sex": "H",
+      "occupation": "ingénierie"
+    },
+    {
+      "id": "g16",
+      "name": "Mehdi",
+      "age": 28,
+      "interests": [
+        "cinéma",
+        "jeux"
+      ],
+      "extraversion": 0.75,
+      "sex": "H",
+      "occupation": "informatique"
+    },
+    {
+      "id": "g17",
+      "name": "Emma",
+      "age": 27,
+      "interests": [
+        "dessin",
+        "lecture"
+      ],
+      "extraversion": 0.25,
+      "sex": "F",
+      "occupation": "droit",
+      "notAtEnd": true
+    },
+    {
+      "id": "g18",
+      "name": "Paul",
+      "age": 45,
+      "interests": [
+        "vélo",
+        "voyages"
+      ],
+      "extraversion": 0.75,
+      "sex": "H",
+      "occupation": "droit"
+    },
+    {
+      "id": "g19",
+      "name": "Nadia",
+      "age": 44,
+      "interests": [
+        "jardinage",
+        "voyages"
+      ],
+      "extraversion": 0.5,
+      "sex": "F",
+      "occupation": "enseignement"
+    },
+    {
+      "id": "g20",
+      "name": "Lucas",
+      "age": 30,
+      "interests": [
+        "football",
+        "musique"
+      ],
+      "extraversion": 0.5,
+      "sex": "H",
+      "occupation": "ingénierie"
+    }
+  ],
+  "pairs": [
+    {
+      "a": "g1",
+      "b": "g2",
+      "type": "romantic",
+      "role": "spouse",
+      "closeness": 1,
+      "quality": 1
+    },
+    {
+      "a": "g3",
+      "b": "g4",
+      "type": "romantic",
+      "role": "spouse",
+      "closeness": 1,
+      "quality": 1
+    },
+    {
+      "a": "g5",
+      "b": "g6",
+      "type": "romantic",
+      "role": "partner",
+      "closeness": 1,
+      "quality": 1
+    },
+    {
+      "a": "g9",
+      "b": "g10",
+      "type": "romantic",
+      "role": "spouse",
+      "closeness": 1,
+      "quality": 0.5
+    },
+    {
+      "a": "g12",
+      "b": "g13",
+      "type": "romantic",
+      "role": "spouse",
+      "closeness": 1,
+      "quality": 1
+    },
+    {
+      "a": "g19",
+      "b": "g18",
+      "type": "romantic",
+      "role": "spouse",
+      "closeness": 1,
+      "quality": 1
+    },
+    {
+      "a": "g1",
+      "b": "g3",
+      "type": "family",
+      "role": "parent",
+      "closeness": 1,
+      "quality": 0.5
+    },
+    {
+      "a": "g1",
+      "b": "g5",
+      "type": "family",
+      "role": "parent",
+      "closeness": 0.75,
+      "quality": 0.5
+    },
+    {
+      "a": "g2",
+      "b": "g3",
+      "type": "family",
+      "role": "parent",
+      "closeness": 0.75,
+      "quality": 0.5
+    },
+    {
+      "a": "g2",
+      "b": "g5",
+      "type": "family",
+      "role": "parent",
+      "closeness": 0.75,
+      "quality": 0.5
+    },
+    {
+      "a": "g3",
+      "b": "g7",
+      "type": "family",
+      "role": "parent",
+      "closeness": 1,
+      "quality": 1,
+      "rule": "together"
+    },
+    {
+      "a": "g3",
+      "b": "g8",
+      "type": "family",
+      "role": "parent",
+      "closeness": 1,
+      "quality": 1
+    },
+    {
+      "a": "g4",
+      "b": "g7",
+      "type": "family",
+      "role": "parent",
+      "closeness": 1,
+      "quality": 1
+    },
+    {
+      "a": "g4",
+      "b": "g8",
+      "type": "family",
+      "role": "parent",
+      "closeness": 1,
+      "quality": 1
+    },
+    {
+      "a": "g2",
+      "b": "g9",
+      "type": "family",
+      "role": "sibling",
+      "closeness": 0.75,
+      "quality": 0.5
+    },
+    {
+      "a": "g9",
+      "b": "g11",
+      "type": "family",
+      "role": "parent",
+      "closeness": 0.75,
+      "quality": 0.5
+    },
+    {
+      "a": "g10",
+      "b": "g11",
+      "type": "family",
+      "role": "parent",
+      "closeness": 0.75,
+      "quality": 0.5
+    },
+    {
+      "a": "g3",
+      "b": "g12",
+      "type": "friend",
+      "closeness": 0.75,
+      "quality": 1
+    },
+    {
+      "a": "g5",
+      "b": "g16",
+      "type": "friend",
+      "closeness": 0.75,
+      "quality": 1
+    },
+    {
+      "a": "g6",
+      "b": "g17",
+      "type": "friend",
+      "closeness": 0.75,
+      "quality": 1
+    },
+    {
+      "a": "g14",
+      "b": "g20",
+      "type": "friend",
+      "closeness": 0.5,
+      "quality": 0.5,
+      "bringTogether": 0.3
+    },
+    {
+      "a": "g4",
+      "b": "g15",
+      "type": "colleague",
+      "closeness": 0.5,
+      "quality": 0.5
+    },
+    {
+      "a": "g15",
+      "b": "g18",
+      "type": "colleague",
+      "closeness": 0.5,
+      "quality": -0.5,
+      "conflict": 0.6,
+      "rule": "apart"
+    },
+    {
+      "a": "g10",
+      "b": "g1",
+      "type": "family",
+      "role": "siblingInLaw",
+      "closeness": 0.5,
+      "quality": -0.5,
+      "conflict": 0.3
+    }
+  ],
+  "locks": [
+    {
+      "guest": "g1",
+      "seat": 2
+    },
+    {
+      "guest": "g10",
+      "seat": 3
+    }
+  ],
+  "shape": "rect",
+  "ends": 2,
+  "layout": {
+    "tables": [
+      {
+        "id": "t1",
+        "name": "Salon",
+        "x": 0,
+        "y": 0,
+        "shape": "rect",
+        "across": 4,
+        "down": 0
+      },
+      {
+        "id": "t2",
+        "name": "Table ronde",
+        "x": 255,
+        "y": 100,
+        "shape": "round",
+        "seats": 6
+      },
+      {
+        "id": "t3",
+        "name": "Terrasse",
+        "x": 0,
+        "y": 205,
+        "shape": "rect",
+        "across": 2,
+        "down": 1
+      }
+    ],
+    "closed": []
+  },
+  "accessibleSeats": [],
+  "kitchenSeats": [],
+  "useDerived": true,
+  "alternateSex": false,
+  "weights": {
+    "interests": 3,
+    "extraversion": 2,
+    "age": 2,
+    "politics": 2,
+    "occupation": 1,
+    "socialClass": 0.5,
+    "sex": 0.5
+  },
+  "lambda": 1,
+  "seed": 1
+}

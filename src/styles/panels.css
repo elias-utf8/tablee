@@ -1,0 +1,31 @@
+/* -------------------------------------------------------------- Inspecteur */
+.panel { background: var(--surface); }
+.panel-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s2); padding: var(--s4) var(--s4) var(--s3); }
+.panel-section { padding: var(--s4); display: grid; gap: var(--s3); }
+.panel-section + .panel-section { border-top: 1px solid var(--line); }
+.panel-title { min-width: 0; overflow-wrap: anywhere; }
+.panel-title h2 { outline: none; }
+.panel-title h2:focus-visible { outline: 2px solid var(--focus); }
+.panel-actions { display: flex; flex: none; margin: -6px -8px 0 0; }
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
+/* Entente en mots, à droite d'un nom. */
+.value { font-size: var(--t-small); font-weight: var(--w-medium); font-variant-numeric: tabular-nums; }
+.value.good { color: var(--good); }
+.value.bad { color: var(--bad); }
+.value.neutral { color: var(--text-2); }
+
+/* Surface posée sur le plan : dock, carte de blocage. */
+.floating { background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-float); box-shadow: var(--e-float); }
+
+/* Feuille du bas (téléphone). `--sheet-bottom` : hauteur de la navigation. */
+.sheet { position: fixed; inset: auto 0 var(--sheet-bottom, 0px); z-index: 10; height: min(46dvh, 420px); display: flex; flex-direction: column; background: var(--surface); border-radius: 14px 14px 0 0; box-shadow: var(--e-float); transition: height var(--slow) var(--ease), translate var(--slow) var(--ease); animation: sheet-in var(--slow) var(--ease); }
+.sheet.tall { height: calc(100dvh - var(--sheet-bottom, 0px) - 72px); }
+.sheet.pulled { transition: none; }
+.sheet-handle { flex: none; height: 28px; border: 0; background: none; touch-action: none; border-radius: 14px 14px 0 0; cursor: grab; position: relative; }
+.sheet-handle::before { content: ''; display: block; width: 36px; height: 4px; margin: auto; border-radius: 2px; background: var(--line-control); }
+/* Zone de touche de 44 px, au-dessus du plan. */
+.sheet-handle::after { content: ''; position: absolute; inset: -16px 0 0; }
+.sheet-handle:focus-visible { outline-offset: -3px; }
+.sheet-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.sheet .panel-head { padding-top: var(--s1); }
+@keyframes sheet-in { from { translate: 0 100%; } }

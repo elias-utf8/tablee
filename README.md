@@ -1,0 +1,107 @@
+<p align="center">
+  <img src="docs/logo.svg" width="88" alt="Logo de Tablée : une table vue de dessus, entourée de chaises">
+</p>
+
+<h1 align="center">Tablée</h1>
+
+<p align="center">
+  Place les invités d'un repas autour d'une ou plusieurs tables, pour que les voisins s'entendent.<br>
+  Application web en français, sans compte ni serveur : les données restent dans le navigateur.
+</p>
+
+![Trois tables et vingt convives. Un trait relie chaque paire de voisins, avec sa note d'entente ; le seul trait rouge signale une entente difficile, à −0,4.](docs/captures/plan.png)
+
+## Ce que fait Tablée
+
+- **Décrire les invités** : âge, intérêts, tempérament, besoins pratiques (entendre, circuler, rester près de la cuisine). Tout est facultatif sauf le nom.
+- **Décrire les relations** : couple, famille, amis, collègues, entente, conflit. Les liens de parenté manquants sont déduits de ceux que vous saisissez.
+- **Composer la salle** : tables rectangulaires, carrées ou rondes, séparées ou collées, à déplacer sur le plan.
+- **Imposer des règles** : réserver une place, réunir ou séparer deux personnes, choisir une table, éviter un bout de table. Si des règles se contredisent, l'application montre lesquelles.
+- **Comprendre le résultat** : jusqu'à trois plans avec leur score, une note par paire, et les raisons de chaque note.
+
+Un clic sur un invité montre ses voisins, mais aussi les personnes en face et en diagonale, avec la part de chacune dans le calcul.
+
+![Claire est sélectionnée : des traits la relient à ses deux voisins, à Philippe en face d'elle et aux convives en diagonale. Sa fiche, à droite, détaille chaque note.](docs/captures/invite.png)
+
+L'application s'utilise aussi sur téléphone et en mode sombre.
+
+<p align="center">
+  <img src="docs/captures/sombre.png" width="74%" alt="Le même plan en mode sombre">
+  <img src="docs/captures/telephone.png" width="21%" alt="Deux des trois tables sur un écran de téléphone">
+</p>
+
+## Essayer
+
+Il faut [Node.js](https://nodejs.org/) 22.18 ou plus récent (version paire). À la racine du dépôt :
+
+```sh
+npm install
+npm run dev
+```
+
+Ouvrez l'adresse affichée. Pour retrouver le repas des captures, cliquez sur « Importer une sauvegarde » et choisissez [`docs/exemple.json`](docs/exemple.json).
+
+## Usage
+
+1. **Saisissez les prénoms**, un par ligne ou en collant une liste. Un premier plan apparaît.
+2. **Complétez les fiches** en cliquant sur les invités, puis ajoutez leurs relations.
+3. **Ajoutez des tables** avec « + Table ». Glissez-les pour les déplacer ; deux tables proches se collent.
+4. **Comparez les plans**, et utilisez « Garder à cette place » pour fixer ce qui vous convient.
+5. **Exportez** : image SVG, impression, ou sauvegarde complète à réimporter plus tard.
+
+« Critères de placement » règle l'importance de chaque critère. Annuler et rétablir : <kbd>Ctrl</kbd>+<kbd>Z</kbd> et <kbd>Ctrl</kbd>+<kbd>Maj</kbd>+<kbd>Z</kbd>.
+
+## Comment le plan est calculé
+
+Chaque paire reçoit une note de −1 à +1, d'après les points communs et la relation. Cette note compte plus ou moins selon les places :
+
+| Une table rectangulaire | Part de la note |
+|---|---|
+| À côté | 100 % |
+| En face | 70 % |
+| En diagonale | 40 % |
+
+Avec une table ronde ou plusieurs tables, cette part dépend de la distance entre les places. Le score du plan additionne le tout, tient compte des besoins pratiques et protège la personne la moins bien placée.
+
+Jusqu'à 10 invités, la recherche est exhaustive : le meilleur plan est garanti. Au-delà, ou quand des places libres multiplient les possibilités, un recuit simulé cherche un très bon plan, sans cette garantie.
+
+## Confidentialité
+
+- Rien n'est envoyé : le site construit interdit toute connexion vers l'extérieur (`connect-src 'none'`).
+- Les données sont enregistrées dans le navigateur, sans chiffrement, pour l'adresse utilisée. Pour changer d'adresse, de port ou d'appareil, passez par la sauvegarde complète.
+- La sauvegarde JSON contient tout, opinions et conflits compris. L'image et l'impression ne montrent que les tables et les noms.
+
+## Développement
+
+Preact, TypeScript et Vite ; tests avec Vitest. Le calcul tourne dans un *web worker*.
+
+| Commande | Effet |
+|---|---|
+| `npm run dev` | Serveur de développement |
+| `npm run build` | Vérifie les types et construit le site dans `dist/` |
+| `npm run preview` | Sert le site construit |
+| `npm test` | Tests |
+| `npm run bench` | Durée et qualité du calcul |
+
+`dist/` se dépose sur n'importe quel hébergement de fichiers, dans n'importe quel dossier.
+
+<details>
+<summary>Organisation du code</summary>
+
+| Dossier | Contenu |
+|---|---|
+| `src/*.ts` | Calcul, sans interface : tables, ententes, parenté, recherche du meilleur plan |
+| `src/state/` | Données, historique, enregistrement ([contrat](src/state/README.md)) |
+| `src/ui/kit/`, `src/ui/plan/` | Composants ([guide](src/ui/kit/README.md)) et dessin du plan |
+| `src/ui/` (autres dossiers) | Écrans et panneaux |
+| `src/styles/` | Styles ; couleurs et espaces dans `tokens.css` |
+| `tests/`, `bench/` | Tests et mesures du calcul |
+| `e2e/` | Parcours dans un vrai navigateur (mode d'emploi en tête de `e2e/lib.mjs`) ; `captures.mjs` refait les images de cette page |
+
+En développement, `/gallery.html` montre les composants et `/panels.html` les panneaux. Ces pages sont absentes du site construit.
+
+Les données sont enregistrées sous la clé `seat-m`, nom d'origine du projet : ne pas la changer sans reprendre les données existantes.
+
+</details>
+
+Licences des logiciels utilisés : [`public/licences.txt`](public/licences.txt).

@@ -1,0 +1,35 @@
+/* ----------------------------------------------------------------- Boutons
+   .btn            secondaire : contour
+   .btn-primary    un seul par écran
+   .btn-quiet      sans contour : barres d'outils, menus, actions répétées
+   .btn-icon       carré, toujours avec aria-label
+   .btn-danger     se combine avec secondaire ou discret ; plein dans un dialogue */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+  min-height: var(--control); padding: 0 14px; white-space: nowrap;
+  border: 1px solid light-dark(#c3cbd4, #47525e); border-radius: var(--r-control);
+  background: var(--surface); color: var(--text); font-weight: var(--w-medium);
+  transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease);
+}
+.btn:hover { background: var(--hover); }
+.btn:active, .btn[aria-expanded='true'] { background: var(--pressed); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn-primary:hover, .btn-primary:active { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-quiet { border-color: transparent; background: transparent; padding: 0 10px; }
+.btn-quiet:hover { background: light-dark(#18202b12, #ffffff14); }
+.btn-quiet:active, .btn-quiet[aria-expanded='true'] { background: light-dark(#18202b1f, #ffffff24); }
+.btn-wide { width: 100%; }
+.btn-icon { width: var(--control); padding: 0; }
+.btn-danger { color: var(--bad); }
+.btn-primary.btn-danger { background: light-dark(#a93324, #b8402f); border-color: transparent; color: #fff; }
+.btn-primary.btn-danger:hover { background: light-dark(#8f2a1d, #a33626); }
+.btn:disabled, .btn[aria-disabled='true']:not([aria-busy]) { background: var(--hover); border-color: transparent; color: var(--text-off); cursor: default; }
+.btn-quiet:disabled { background: transparent; border-color: transparent; }
+/* Occupé : la largeur ne bouge pas, le texte dit ce qui se passe. */
+.btn[aria-busy='true'] { cursor: progress; }
+.btn[aria-busy='true']::before {
+  content: ''; width: 14px; height: 14px; border-radius: 50%; flex: none;
+  border: 2px solid currentColor; border-right-color: transparent; animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { rotate: 1turn; } }
+@media (prefers-reduced-motion: reduce) { .btn[aria-busy='true']::before { animation-duration: 4s; } }
