@@ -110,4 +110,6 @@ Les données sont enregistrées sous la clé `seat-m`, nom d'origine du projet :
 
 </details>
 
+Projet réalisé à l'aide de Claude Opus 5.6, le modèle d'IA d'Anthropic.
+
 Licences des logiciels utilisés : [`public/licences.txt`](public/licences.txt).
