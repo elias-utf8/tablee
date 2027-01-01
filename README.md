@@ -32,7 +32,9 @@ L'application s'utilise aussi sur téléphone et en mode sombre.
 
 ## Essayer
 
-Il faut [Node.js](https://nodejs.org/) 22.18 ou plus récent (version paire). À la racine du dépôt :
+L'application est en ligne : **<https://elias-utf8.github.io/tablee/>**
+
+Pour la lancer chez vous, il faut [Node.js](https://nodejs.org/) 22.18 ou plus récent (version paire). À la racine du dépôt :
 
 ```sh
 npm install
@@ -53,23 +55,89 @@ Ouvrez l'adresse affichée. Pour retrouver le repas des captures, cliquez sur «
 
 ## Comment le plan est calculé
 
-Chaque paire reçoit une note de −1 à +1, d'après les points communs et la relation. Cette note compte plus ou moins selon les places :
+Trouver le meilleur plan est une variante du [problème d'affectation quadratique](https://fr.wikipedia.org/wiki/Probl%C3%A8me_d%27affectation_quadratique) : on connaît l'entente $`A_{ij}`$ entre les invités $`i`$ et $`j`$, la facilité $`w_{st}`$ à se parler entre les places $`s`$ et $`t`$, et on cherche l'affectation $`\pi`$ (l'invité $`i`$ s'assoit à la place $`\pi(i)`$) qui fait coïncider les deux au mieux.
 
-| Une table rectangulaire | Part de la note |
-|---|---|
-| À côté | 100 % |
-| En face | 70 % |
-| En diagonale | 40 % |
+### 1. L'entente entre deux invités
 
-Avec une table ronde ou plusieurs tables, cette part dépend de la distance entre les places. Le score du plan additionne le tout, tient compte des besoins pratiques et protège la personne la moins bien placée.
+**Les points communs.** Chaque critère $`k`$ renseigné chez les deux personnes donne une valeur $`v_k`$ entre −1 et +1. Leur moyenne pondérée est la compatibilité :
 
-Jusqu'à 10 invités, la recherche est exhaustive : le meilleur plan est garanti. Au-delà, ou quand des places libres multiplient les possibilités, un recuit simulé cherche un très bon plan, sans cette garantie.
+```math
+C_{ij} = \frac{\sum_k \omega_k \, v_k}{\sum_k \omega_k}
+```
 
-## Confidentialité
+Un critère absent d'une des deux fiches est ignoré. Si aucun n'est utilisable, $`C_{ij} = 0`$.
 
-- Rien n'est envoyé : le site construit interdit toute connexion vers l'extérieur (`connect-src 'none'`).
-- Les données sont enregistrées dans le navigateur, sans chiffrement, pour l'adresse utilisée. Pour changer d'adresse, de port ou d'appareil, passez par la sauvegarde complète.
-- La sauvegarde JSON contient tout, opinions et conflits compris. L'image et l'impression ne montrent que les tables et les noms.
+| Critère | Valeur $`v_k`$ | Poids $`\omega_k`$ par défaut |
+|---|---|---|
+| Intérêts | nombre d'intérêts communs ÷ taille de la plus courte des deux listes | 3 |
+| Tempérament | $`-1 + 2(x + y) - 3xy`$, où $`x`$ et $`y`$ vont de 0 (réservé) à 1 (extraverti) | 2 |
+| Âge | $`1 - 2\min(\text{écart} / 40,\ 1)`$ | 2 |
+| Politique | même bord : 1 ; un cran d'écart : 0 ; bords opposés : −1 | 2 × $`\sqrt{\text{produit des intensités}}`$ |
+| Métier | même domaine : 1 ; sinon 0 | 1 |
+| Milieu social | $`1 - \text{écart} / 2`$, sur une échelle de 1 à 5 | 0,5 |
+| Alternance des sexes, si activée | sexes différents : 1 ; identiques : −1 | 0,5 |
+
+La formule du tempérament vaut −1 pour deux personnes très réservées, 0 pour deux très extraverties et +1 pour une de chaque. Si les deux fiches indiquent des langues mais aucune en commun, $`C_{ij} = -1`$, quels que soient les autres critères.
+
+**La relation.** Elle a une proximité $`p`$ (de 0 à 1), une qualité $`q`$ (de −1 à 1), un conflit $`c`$ et une envie de rapprocher $`r`$ (de 0 à 1) :
+
+```math
+A_{ij} = \left[\, \alpha \, C_{ij} + p\,q - c + r \,\right]_{-1}^{+1}
+```
+
+Les crochets signifient que le résultat est ramené entre −1 et +1. Le facteur $`\alpha`$ est la part laissée aux points communs :
+
+- en général, $`\alpha = 1 - p`$ : plus deux personnes sont proches, plus leur relation compte à la place de leurs fiches ;
+- si $`q > 0`$ et $`C_{ij} > 0`$, $`\alpha = 1 - p\,q`$ : une bonne relation ne fait jamais baisser la note.
+
+Le conflit est soustrait à part, pour qu'une faible proximité ne l'efface pas.
+
+### 2. Le poids des places
+
+Deux voisins ont un poids $`w_{st} = 1`$. Pour les autres places, le poids diminue avec la distance $`d`$ entre les bords de table devant les convives, par interpolation linéaire entre ces points :
+
+| Distance | Poids $`w_{st}`$ | Sur une table rectangulaire de 90 cm de large |
+|---|---|---|
+| 0,60 m ou moins | 1 | À côté |
+| 0,90 m | 0,7 | En face |
+| 1,08 m | 0,4 | En diagonale |
+| 1,80 m ou plus | 0 | Trop loin pour se parler |
+
+Le poids est nul entre deux tables qui ne sont pas collées, et entre deux personnes du même côté qui ne sont pas voisines.
+
+### 3. Le score d'un plan
+
+La satisfaction d'un invité additionne ses ententes, pondérées par les places, et retire ses besoins pratiques non satisfaits :
+
+```math
+u_i = \sum_{j \neq i} w_{\pi(i)\pi(j)} \, A_{ij} - b_i \qquad b_i = 0{,}5 \sum_{\text{besoins } m} \left(1 - f_m(\pi(i))\right)
+```
+
+où $`f_m(s)`$, entre 0 et 1, dit à quel point la place $`s`$ répond au besoin $`m`$. Un besoin auquel aucune place ne répond n'est pas compté. Le score du plan est :
+
+```math
+S(\pi) = \underbrace{\sum_{i < j} w_{\pi(i)\pi(j)} \, A_{ij} - \sum_i b_i}_{\text{entente générale}} + \lambda \, \underbrace{\min_i u_i}_{\text{invité le moins bien placé}}
+```
+
+Le second terme évite de sacrifier une personne au profit de la moyenne. Par défaut, $`\lambda = 1`$ ; avec $`\lambda = 0`$, seul le total compterait.
+
+Les règles (place réservée, personnes à réunir ou à séparer…) ne rapportent pas de points : un plan qui en enfreint une est refusé.
+
+### 4. La recherche du meilleur plan
+
+Pour $`g`$ invités et $`n`$ places, il existe $`n! / (n - g)!`$ plans : 3,6 millions pour 10 invités et 10 places, déjà 2,4 × 10¹⁸ pour 20.
+
+**Recherche exhaustive**, jusqu'à 10 invités et $`10!`$ plans : tous les plans valides sont examinés, en sautant une partie de ceux qui sont équivalents par symétrie de la table. Le meilleur plan est garanti.
+
+**Recuit simulé**, au-delà (beaucoup d'invités, ou des places libres qui multiplient les possibilités). On part d'un plan valide, puis on propose d'échanger deux occupants au hasard, une place libre comptant comme un occupant. Si le score varie de $`\Delta`$, l'échange est accepté avec la probabilité :
+
+```math
+P = \min\left(1,\ e^{\Delta / T}\right)
+```
+
+Une amélioration est donc toujours acceptée, et une dégradation l'est parfois, ce qui permet de sortir d'un optimum local. La température $`T`$ baisse géométriquement de 2 à 0,01 : la recherche explore d'abord, puis se fige. Enfreindre une règle est toléré en chemin, avec une pénalité de $`3(1 + \lambda)`$ par infraction dans $`\Delta`$, mais un tel plan n'est jamais retenu.
+
+La descente compte 100 000 étapes et recommence 10 fois. Tous les échanges possibles autour des meilleurs plans sont enfin testés, jusqu'à ce qu'aucun ne les améliore. Le résultat est en général très bon, sans garantie d'être le meilleur.
 
 ## Développement
 
