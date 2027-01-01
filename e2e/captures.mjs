@@ -54,7 +54,7 @@ const dark = async () => {
 };
 const phone = async () => {
   const p = await open('telephone', PHONE);
-  // Trois tables dépassent la largeur : montrer en entier celles de gauche.
+  // Les tables dépassent la largeur : montrer en entier celles de gauche.
   await p.locator('.plan-view').evaluate((el) => { el.scrollLeft = 0; });
   await shoot(p, 'telephone');
   await p.done();

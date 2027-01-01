@@ -8,7 +8,8 @@ import {
 import { parseState } from '../src/state/parse.ts';
 import { buildTable } from '../src/table.ts';
 import { InputError, type LayoutTable } from '../src/types.ts';
-import { exampleState } from '../src/ui/example.ts';
+import { exampleState as shownExample } from '../src/ui/example.ts';
+import { exampleState } from './example.ts';
 import { buildScene, CARD } from '../src/ui/plan/scene.ts';
 
 
@@ -221,4 +222,10 @@ describe('import', () => {
 
 it('le repas d’exemple a une solution', () => {
   expect(solve(toProblem(exampleState())).status).toBe('ok');
+});
+
+it("le repas d'exemple de l'application se lit sans correction et a un plan", () => {
+  const s = shownExample();
+  expect(parseState(JSON.stringify(s))).toEqual(s);
+  expect(solve(toProblem(s)).status).toBe('ok');
 });

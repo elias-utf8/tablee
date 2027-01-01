@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
+import { exampleState } from '../tests/example.ts';
 import { base, example, finish, load, ok, page, settled, URL_ } from './lib.mjs';
 
 const more = (p) => p.getByRole('button', { name: "Plus d'actions" }).click();
@@ -21,9 +22,12 @@ const desktop = async () => {
 
   await more(p);
   await p.getByRole('menuitem', { name: "Charger le repas d'exemple" }).click();
-  await p.getByText('1 point à surveiller').waitFor();
+  await p.getByRole('radio', { name: 'Plan 3' }).waitFor({ timeout: 9000 });
   ok('remplacement annulable', await toast(p).getByRole('button', { name: 'Annuler' }).isVisible());
   await p.shot('exemple');
+  // La suite se fait sur un petit repas, à une seule table.
+  await load(p, exampleState());
+  await p.getByText('1 point à surveiller').waitFor();
 
   // Sélection
   const first = p.locator('.seat').first();
@@ -218,7 +222,7 @@ const saving = async () => {
   ok('illisible : rien n’est écrasé', await p.evaluate(() => localStorage.getItem('seat-m')) === '{cassé');
   await p.getByRole('button', { name: 'Remplacer par ce repas' }).click();
   await p.locator('.banner').waitFor({ state: 'detached' });
-  ok('remplacé après copie', await p.evaluate(() => localStorage.getItem('seat-m:copie-1')) === '{cassé' && (await p.evaluate(() => localStorage.getItem('seat-m'))).includes('Hélène'));
+  ok('remplacé après copie', await p.evaluate(() => localStorage.getItem('seat-m:copie-1')) === '{cassé' && (await p.evaluate(() => localStorage.getItem('seat-m'))).includes('Suzanne'));
   await p.done();
 
   // Réparations à l'ouverture
@@ -241,7 +245,7 @@ const saving = async () => {
   await p.shot('conflit');
   await p.getByRole('button', { name: 'Garder celle-ci' }).click();
   await p.locator('.banner').waitFor({ state: 'detached' });
-  ok('garder celle-ci', (await p.evaluate(() => localStorage.getItem('seat-m'))).includes('Hélène'));
+  ok('garder celle-ci', (await p.evaluate(() => localStorage.getItem('seat-m'))).includes('Suzanne'));
   await p.keyboard.press('Escape');
   await disturb(['Zoé', 'Léo']);
   await change();

@@ -26,6 +26,9 @@
       "occupation": "ingénierie",
       "needs": [
         "hearing"
+      ],
+      "languages": [
+        "français"
       ]
     },
     {
@@ -50,7 +53,11 @@
       ],
       "extraversion": 0.5,
       "sex": "H",
-      "occupation": "informatique"
+      "occupation": "informatique",
+      "politics": {
+        "side": "left",
+        "intensity": 0.5
+      }
     },
     {
       "id": "g5",
@@ -85,7 +92,8 @@
         "dessin"
       ],
       "extraversion": 0.5,
-      "sex": "F"
+      "sex": "F",
+      "table": "t4"
     },
     {
       "id": "g8",
@@ -96,7 +104,8 @@
         "football"
       ],
       "extraversion": 0.75,
-      "sex": "H"
+      "sex": "H",
+      "table": "t4"
     },
     {
       "id": "g9",
@@ -108,7 +117,10 @@
       ],
       "extraversion": 0.5,
       "sex": "F",
-      "occupation": "santé"
+      "occupation": "santé",
+      "languages": [
+        "français"
+      ]
     },
     {
       "id": "g10",
@@ -120,7 +132,14 @@
       ],
       "extraversion": 1,
       "sex": "H",
-      "occupation": "commerce"
+      "occupation": "commerce",
+      "politics": {
+        "side": "right",
+        "intensity": 0.75
+      },
+      "languages": [
+        "français"
+      ]
     },
     {
       "id": "g11",
@@ -144,7 +163,11 @@
       ],
       "extraversion": 0.75,
       "sex": "F",
-      "occupation": "droit"
+      "occupation": "droit",
+      "politics": {
+        "side": "left",
+        "intensity": 0.75
+      }
     },
     {
       "id": "g13",
@@ -156,7 +179,10 @@
       ],
       "extraversion": 0.5,
       "sex": "H",
-      "occupation": "santé"
+      "occupation": "santé",
+      "needs": [
+        "kitchen"
+      ]
     },
     {
       "id": "g14",
@@ -168,7 +194,11 @@
       ],
       "extraversion": 1,
       "sex": "F",
-      "occupation": "commerce"
+      "occupation": "commerce",
+      "languages": [
+        "français",
+        "anglais"
+      ]
     },
     {
       "id": "g15",
@@ -192,7 +222,10 @@
       ],
       "extraversion": 0.75,
       "sex": "H",
-      "occupation": "informatique"
+      "occupation": "informatique",
+      "needs": [
+        "leftHanded"
+      ]
     },
     {
       "id": "g17",
@@ -217,7 +250,11 @@
       ],
       "extraversion": 0.75,
       "sex": "H",
-      "occupation": "droit"
+      "occupation": "droit",
+      "politics": {
+        "side": "center",
+        "intensity": 0.5
+      }
     },
     {
       "id": "g19",
@@ -229,7 +266,11 @@
       ],
       "extraversion": 0.5,
       "sex": "F",
-      "occupation": "enseignement"
+      "occupation": "enseignement",
+      "languages": [
+        "français",
+        "anglais"
+      ]
     },
     {
       "id": "g20",
@@ -242,6 +283,153 @@
       "extraversion": 0.5,
       "sex": "H",
       "occupation": "ingénierie"
+    },
+    {
+      "id": "g21",
+      "name": "Élodie",
+      "age": 40,
+      "interests": [
+        "voyages",
+        "lecture"
+      ],
+      "extraversion": 0.75,
+      "sex": "F",
+      "occupation": "droit"
+    },
+    {
+      "id": "g22",
+      "name": "Valérie",
+      "age": 38,
+      "interests": [
+        "vélo",
+        "cuisine"
+      ],
+      "extraversion": 0.5,
+      "sex": "F",
+      "occupation": "santé"
+    },
+    {
+      "id": "g23",
+      "name": "Jade",
+      "age": 10,
+      "interests": [
+        "dessin",
+        "jeux"
+      ],
+      "extraversion": 0.5,
+      "sex": "F",
+      "table": "t4"
+    },
+    {
+      "id": "g24",
+      "name": "Robert",
+      "age": 67,
+      "interests": [
+        "histoire",
+        "football"
+      ],
+      "extraversion": 0.75,
+      "sex": "H",
+      "occupation": "commerce",
+      "politics": {
+        "side": "right",
+        "intensity": 1
+      },
+      "languages": [
+        "français"
+      ]
+    },
+    {
+      "id": "g25",
+      "name": "Manon",
+      "age": 24,
+      "interests": [
+        "musique",
+        "voyages"
+      ],
+      "extraversion": 1,
+      "sex": "F",
+      "occupation": "enseignement",
+      "politics": {
+        "side": "left",
+        "intensity": 1
+      },
+      "languages": [
+        "français",
+        "anglais"
+      ]
+    },
+    {
+      "id": "g26",
+      "name": "Grace",
+      "age": 33,
+      "interests": [
+        "voyages",
+        "cuisine"
+      ],
+      "extraversion": 0.5,
+      "sex": "F",
+      "occupation": "ingénierie",
+      "languages": [
+        "anglais"
+      ]
+    },
+    {
+      "id": "g27",
+      "name": "Tom",
+      "age": 35,
+      "interests": [
+        "cinéma",
+        "vélo"
+      ],
+      "extraversion": 0.25,
+      "sex": "H",
+      "occupation": "informatique",
+      "languages": [
+        "français",
+        "anglais"
+      ]
+    },
+    {
+      "id": "g28",
+      "name": "Suzanne",
+      "age": 88,
+      "interests": [
+        "jardinage",
+        "lecture"
+      ],
+      "extraversion": 0.25,
+      "sex": "F",
+      "languages": [
+        "français"
+      ],
+      "needs": [
+        "hearing",
+        "mobility"
+      ]
+    },
+    {
+      "id": "g29",
+      "name": "Zoé",
+      "age": 9,
+      "interests": [
+        "dessin",
+        "football"
+      ],
+      "extraversion": 0.75,
+      "sex": "F",
+      "table": "t4"
+    },
+    {
+      "id": "g30",
+      "name": "Noé",
+      "age": 4,
+      "interests": [
+        "jeux"
+      ],
+      "extraversion": 0.5,
+      "sex": "H",
+      "notAtEnd": true
     }
   ],
   "pairs": [
@@ -331,8 +519,7 @@
       "type": "family",
       "role": "parent",
       "closeness": 1,
-      "quality": 1,
-      "rule": "together"
+      "quality": 1
     },
     {
       "a": "g3",
@@ -435,16 +622,200 @@
       "closeness": 0.5,
       "quality": -0.5,
       "conflict": 0.3
+    },
+    {
+      "a": "g15",
+      "b": "g22",
+      "type": "romantic",
+      "role": "partner",
+      "closeness": 1,
+      "quality": 1
+    },
+    {
+      "a": "g27",
+      "b": "g26",
+      "type": "romantic",
+      "role": "partner",
+      "closeness": 1,
+      "quality": 1,
+      "rule": "together"
+    },
+    {
+      "a": "g15",
+      "b": "g21",
+      "type": "other",
+      "closeness": 0.75,
+      "quality": -0.75,
+      "link": "divorcés",
+      "conflict": 0.8,
+      "rule": "apart"
+    },
+    {
+      "a": "g21",
+      "b": "g22",
+      "type": "other",
+      "closeness": 0.25,
+      "quality": -0.5,
+      "conflict": 0.7,
+      "rule": "apart"
+    },
+    {
+      "a": "g15",
+      "b": "g23",
+      "type": "family",
+      "role": "parent",
+      "closeness": 1,
+      "quality": 1
+    },
+    {
+      "a": "g21",
+      "b": "g23",
+      "type": "family",
+      "role": "parent",
+      "closeness": 1,
+      "quality": 1
+    },
+    {
+      "a": "g28",
+      "b": "g1",
+      "type": "family",
+      "role": "parent",
+      "closeness": 1,
+      "quality": 1
+    },
+    {
+      "a": "g28",
+      "b": "g24",
+      "type": "family",
+      "role": "parent",
+      "closeness": 0.75,
+      "quality": 0.5
+    },
+    {
+      "a": "g1",
+      "b": "g24",
+      "type": "family",
+      "role": "sibling",
+      "closeness": 0.75,
+      "quality": 0.25
+    },
+    {
+      "a": "g24",
+      "b": "g25",
+      "type": "family",
+      "role": "parent",
+      "closeness": 0.75,
+      "quality": -0.25,
+      "conflict": 0.3
+    },
+    {
+      "a": "g24",
+      "b": "g2",
+      "type": "family",
+      "role": "siblingInLaw",
+      "closeness": 0.5,
+      "quality": -0.75,
+      "link": "dispute d'héritage",
+      "conflict": 0.6,
+      "rule": "apart"
+    },
+    {
+      "a": "g12",
+      "b": "g29",
+      "type": "family",
+      "role": "parent",
+      "closeness": 1,
+      "quality": 1
+    },
+    {
+      "a": "g13",
+      "b": "g29",
+      "type": "family",
+      "role": "parent",
+      "closeness": 1,
+      "quality": 1
+    },
+    {
+      "a": "g12",
+      "b": "g30",
+      "type": "family",
+      "role": "parent",
+      "closeness": 1,
+      "quality": 1,
+      "rule": "together"
+    },
+    {
+      "a": "g13",
+      "b": "g30",
+      "type": "family",
+      "role": "parent",
+      "closeness": 1,
+      "quality": 1
+    },
+    {
+      "a": "g29",
+      "b": "g30",
+      "type": "family",
+      "role": "sibling",
+      "closeness": 0.75,
+      "quality": 0.5
+    },
+    {
+      "a": "g7",
+      "b": "g23",
+      "type": "friend",
+      "closeness": 0.75,
+      "quality": 1
+    },
+    {
+      "a": "g8",
+      "b": "g29",
+      "type": "friend",
+      "closeness": 0.5,
+      "quality": 0.25
+    },
+    {
+      "a": "g21",
+      "b": "g3",
+      "type": "friend",
+      "closeness": 0.75,
+      "quality": 1
+    },
+    {
+      "a": "g27",
+      "b": "g4",
+      "type": "colleague",
+      "closeness": 0.5,
+      "quality": 0.5
+    },
+    {
+      "a": "g11",
+      "b": "g16",
+      "type": "friend",
+      "closeness": 0.5,
+      "quality": -0.25,
+      "conflict": 0.4
+    },
+    {
+      "a": "g25",
+      "b": "g6",
+      "type": "friend",
+      "closeness": 0.5,
+      "quality": 0.75
+    },
+    {
+      "a": "g21",
+      "b": "g20",
+      "type": "other",
+      "closeness": 0,
+      "quality": 0,
+      "bringTogether": 0.4
     }
   ],
   "locks": [
     {
       "guest": "g1",
       "seat": 2
-    },
-    {
-      "guest": "g10",
-      "seat": 3
     }
   ],
   "shape": "rect",
@@ -453,35 +824,53 @@
     "tables": [
       {
         "id": "t1",
-        "name": "Salon",
+        "name": "Table d'honneur",
         "x": 0,
         "y": 0,
         "shape": "rect",
-        "across": 4,
-        "down": 0
+        "across": 6,
+        "down": 1
       },
       {
         "id": "t2",
         "name": "Table ronde",
-        "x": 255,
-        "y": 100,
+        "x": 256.4,
+        "y": 0,
         "shape": "round",
-        "seats": 6
+        "seats": 8
       },
       {
         "id": "t3",
         "name": "Terrasse",
-        "x": 0,
-        "y": 205,
+        "x": -60,
+        "y": 225,
         "shape": "rect",
-        "across": 2,
+        "across": 3,
         "down": 1
+      },
+      {
+        "id": "t4",
+        "name": "Enfants",
+        "x": 195,
+        "y": 235,
+        "shape": "round",
+        "seats": 5
       }
     ],
     "closed": []
   },
-  "accessibleSeats": [],
-  "kitchenSeats": [],
+  "accessibleSeats": [
+    0,
+    1,
+    10,
+    11,
+    12
+  ],
+  "kitchenSeats": [
+    18,
+    24,
+    25
+  ],
   "useDerived": true,
   "alternateSex": false,
   "weights": {

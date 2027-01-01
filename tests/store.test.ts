@@ -10,7 +10,7 @@ import { selectedSeat } from '../src/state/selection.ts';
 import { createStore } from '../src/state/store.ts';
 import { ofName, shorten } from '../src/text.ts';
 import type { LayoutTable } from '../src/types.ts';
-import { exampleState } from '../src/ui/example.ts';
+import { exampleState } from './example.ts';
 import { FakeStorage, manualSolver, quickSolver, resultFor } from './state-helpers.ts';
 
 beforeEach(() => { vi.useFakeTimers(); });

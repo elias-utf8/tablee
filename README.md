@@ -9,7 +9,7 @@
   Application web en français, sans compte ni serveur : les données restent dans le navigateur.
 </p>
 
-![Trois tables et vingt convives. Un trait relie chaque paire de voisins, avec sa note d'entente ; le seul trait rouge signale une entente difficile, à −0,4.](docs/captures/plan.png)
+![Trente convives et quatre tables, dont une ronde collée au bout de la table d'honneur. Un trait relie chaque paire de voisins, avec sa note d'entente ; aucune n'est négative, malgré plusieurs conflits entre invités.](docs/captures/plan.png)
 
 ## Ce que fait Tablée
 
@@ -21,13 +21,13 @@
 
 Un clic sur un invité montre ses voisins, mais aussi les personnes en face et en diagonale, avec la part de chacune dans le calcul.
 
-![Claire est sélectionnée : des traits la relient à ses deux voisins, à Philippe en face d'elle et aux convives en diagonale. Sa fiche, à droite, détaille chaque note.](docs/captures/invite.png)
+![Claire est sélectionnée : des traits la relient à ses deux voisines, à Philippe en face d'elle et aux convives en diagonale. Un trait rouge signale une entente difficile avec Gérard, à −0,4, assis plus loin. Sa fiche, à droite, détaille chaque note.](docs/captures/invite.png)
 
 L'application s'utilise aussi sur téléphone et en mode sombre.
 
 <p align="center">
   <img src="docs/captures/sombre.png" width="74%" alt="Le même plan en mode sombre">
-  <img src="docs/captures/telephone.png" width="21%" alt="Deux des trois tables sur un écran de téléphone">
+  <img src="docs/captures/telephone.png" width="21%" alt="Deux des quatre tables sur un écran de téléphone">
 </p>
 
 ## Essayer
@@ -41,7 +41,7 @@ npm install
 npm run dev
 ```
 
-Ouvrez l'adresse affichée. Pour retrouver le repas des captures, cliquez sur « Importer une sauvegarde » et choisissez [`docs/exemple.json`](docs/exemple.json).
+Ouvrez l'adresse affichée. Pour retrouver le repas des captures, cliquez sur « Voir un repas d'exemple » ([`docs/exemple.json`](docs/exemple.json)).
 
 ## Usage
 
@@ -69,9 +69,11 @@ Avec une table ronde ou plusieurs tables, cette part diminue avec la distance en
 
 **3. Un score pour le plan.**
 
-> Score = somme des notes pondérées − besoins non satisfaits + satisfaction de l'invité le moins bien placé
+```math
+\text{Score} = \sum_{i<j} w_{ij}\,A_{ij} \;-\; B \;+\; \lambda \min_i u_i
+```
 
-Le dernier terme évite de sacrifier une personne pour améliorer la moyenne. Les règles imposées (place réservée, personnes à séparer…) ne rapportent pas de points : un plan qui en enfreint une est refusé.
+$`A_{ij}`$ est la note d'entente entre $`i`$ et $`j`$, $`w_{ij}`$ la part donnée par leurs places, et $`B`$ la pénalité pour les besoins non satisfaits. $`u_i`$ est la satisfaction de l'invité $`i`$ : le même calcul, limité à lui. Le dernier terme évite donc de sacrifier une personne pour améliorer la moyenne (λ vaut 1 par défaut). Les règles imposées (place réservée, personnes à séparer…) ne rapportent pas de points : un plan qui en enfreint une est refusé.
 
 **4. La recherche du meilleur score.** Jusqu'à 10 invités, la recherche est exhaustive : le meilleur plan est garanti. Au-delà, ou quand des places libres multiplient les possibilités, il y a trop de plans pour tout essayer (environ 2 milliards de milliards pour 20 invités). L'application utilise alors un *recuit simulé* : elle échange des invités au hasard, garde les échanges qui améliorent le score et accepte parfois une baisse, de moins en moins souvent, pour ne pas rester bloquée sur un plan moyen. Le résultat est en général très bon, sans cette garantie.
 
