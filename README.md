@@ -70,7 +70,7 @@ Avec une table ronde ou plusieurs tables, cette part diminue avec la distance en
 **3. Un score pour le plan.**
 
 ```math
-\text{Score} = \sum_{i<j} w_{ij}\,A_{ij} \;-\; B \;+\; \lambda \min_i u_i
+\text{Score} = \sum_{i \lt j} w_{ij} A_{ij} - B + \lambda \min_i u_i
 ```
 
 $`A_{ij}`$ est la note d'entente entre $`i`$ et $`j`$, $`w_{ij}`$ la part donnée par leurs places, et $`B`$ la pénalité pour les besoins non satisfaits. $`u_i`$ est la satisfaction de l'invité $`i`$ : le même calcul, limité à lui. Le dernier terme évite donc de sacrifier une personne pour améliorer la moyenne (λ vaut 1 par défaut). Les règles imposées (place réservée, personnes à séparer…) ne rapportent pas de points : un plan qui en enfreint une est refusé.
